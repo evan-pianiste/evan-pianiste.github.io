@@ -1,10 +1,11 @@
 /* ==========================================================================
    Portfolio piano — la vidéo « Carousel » en fond de page
    --------------------------------------------------------------------------
-   La vidéo joue derrière tout le site, en boucle. Les navigateurs
+   La vidéo joue derrière tout le site, en boucle. Beaucoup de navigateurs
    interdisent le son tant que le visiteur n'a rien touché, alors :
-     - au départ, elle joue sans le son ;
-     - au premier clic, toucher ou touche du clavier, n'importe où sur la
+     - à l'arrivée, on essaie de la lancer avec le son ;
+     - si le navigateur refuse, elle joue sans le son ;
+     - dans ce cas, au premier clic, toucher ou touche du clavier, n'importe où sur la
        page, le son monte en fondu ;
      - « Écouter avec le son » (en haut) relance la musique depuis le début ;
      - quand on joue sur le petit clavier du site, la musique se fait
@@ -815,9 +816,23 @@
 
   /* ---------- Démarrage ---------- */
 
+  // Dès l'arrivée, on tente la lecture avec le son. Si le navigateur refuse,
+  // « blocked » relance la vidéo sans le son, et le premier geste l'allumera.
+  // Page ouverte dans un onglet caché : on attend que le visiteur la regarde.
+  function startOnArrival() {
+    if (doc.hidden) {
+      return;
+    }
+    doc.removeEventListener('visibilitychange', startOnArrival);
+    if (!state.sound && !state.userMuted) {
+      enableSound();
+    }
+  }
+
   if (autoMotion) {
     video.preload = 'auto';
-    playMuted();
+    doc.addEventListener('visibilitychange', startOnArrival);
+    startOnArrival();
   }
   liftToggle();
   sync();
