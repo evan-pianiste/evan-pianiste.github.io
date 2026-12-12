@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="32" viewBox="0 0 24 32">
+  <!-- Croche qui s'envole quand on joue sur le clavier -->
+  <ellipse cx="8" cy="25.5" rx="6.2" ry="4.4" transform="rotate(-20 8 25.5)" fill="#f4f4f1"/>
+  <path d="M13.6 25V2.5" stroke="#f4f4f1" stroke-width="1.6"/>
+  <path d="M13 2.5c.6 4.2 3.8 5.6 5.8 8.2 1.6 2.2 1.4 5.3.2 7.6.5-2.6-.2-4.6-2-6-1.2-.9-2.8-1.4-4-1.6z" fill="#f4f4f1"/>
+</svg>

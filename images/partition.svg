@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="100" viewBox="0 -30 800 100">
+  <!-- Quatre mesures à 4/4 qui défilent derrière le nom (les lignes de la portée sont dessinées en CSS).
+       La portée va de y=0 (ligne du haut, fa) à y=40 (ligne du bas, mi). -->
+  <g fill="none" stroke="#f4f4f1">
+    <!-- barres de mesure -->
+    <path stroke-width="0.6" d="M199.5 0v40M399.5 0v40M599.5 0v40M799.5 0v40"/>
+    <!-- hampes -->
+    <path stroke-width="0.7" d="M30.6 29V-5M64.4 21V55M114.4 11V45M139.4 16V50M164.4 21V55M230.6 24V-10M255.6 19V-15M284.4 16V50M329.4 6V40M369.4 11V45M419.4 -4V30M464.4 1V35M489.4 6V40M529.4 11V45M569.4 16V50M630.6 19V-15M655.6 24V-10M695.6 29V-5M750.6 44V10"/>
+  </g>
+  <g fill="#f4f4f1">
+    <!-- ligatures des croches -->
+    <polygon points="114.4,45 139.4,50 139.4,45 114.4,40"/>
+    <polygon points="230.6,-10 255.6,-15 255.6,-10 230.6,-5"/>
+    <polygon points="464.4,35 489.4,40 489.4,35 464.4,30"/>
+    <polygon points="630.6,-15 655.6,-10 655.6,-5 630.6,-10"/>
+    <!-- têtes de notes -->
+    <ellipse cx="25" cy="30" rx="6" ry="4.3" transform="rotate(-20 25 30)"/>
+    <ellipse cx="70" cy="20" rx="6" ry="4.3" transform="rotate(-20 70 20)"/>
+    <ellipse cx="120" cy="10" rx="6" ry="4.3" transform="rotate(-20 120 10)"/>
+    <ellipse cx="145" cy="15" rx="6" ry="4.3" transform="rotate(-20 145 15)"/>
+    <ellipse cx="170" cy="20" rx="6" ry="4.3" transform="rotate(-20 170 20)"/>
+    <ellipse cx="225" cy="25" rx="6" ry="4.3" transform="rotate(-20 225 25)"/>
+    <ellipse cx="250" cy="20" rx="6" ry="4.3" transform="rotate(-20 250 20)"/>
+    <ellipse cx="290" cy="15" rx="6" ry="4.3" transform="rotate(-20 290 15)"/>
+    <ellipse cx="335" cy="5" rx="6" ry="4.3" transform="rotate(-20 335 5)"/>
+    <ellipse cx="375" cy="10" rx="6" ry="4.3" transform="rotate(-20 375 10)"/>
+    <ellipse cx="425" cy="-5" rx="6" ry="4.3" transform="rotate(-20 425 -5)"/>
+    <ellipse cx="470" cy="0" rx="6" ry="4.3" transform="rotate(-20 470 0)"/>
+    <ellipse cx="495" cy="5" rx="6" ry="4.3" transform="rotate(-20 495 5)"/>
+    <ellipse cx="535" cy="10" rx="6" ry="4.3" transform="rotate(-20 535 10)"/>
+    <ellipse cx="575" cy="15" rx="6" ry="4.3" transform="rotate(-20 575 15)"/>
+    <ellipse cx="625" cy="20" rx="6" ry="4.3" transform="rotate(-20 625 20)"/>
+    <ellipse cx="650" cy="25" rx="6" ry="4.3" transform="rotate(-20 650 25)"/>
+    <ellipse cx="690" cy="30" rx="6" ry="4.3" transform="rotate(-20 690 30)"/>
+  </g>
+  <!-- blanche (tête creuse) pour finir la phrase -->
+  <ellipse cx="745" cy="45" rx="5.3" ry="3.6" transform="rotate(-20 745 45)" fill="none" stroke="#f4f4f1" stroke-width="1.6"/>
+</svg>

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- ✏️ Titre de l'onglet + description affichée par Google -->
+  <title>Evan, pianiste et cours de piano</title>
+  <meta name="description" content="Pianiste de 14 ans, 7 ans de pratique. Écoutez-moi jouer et réservez un cours de piano à domicile, autour de Coudun et Compiègne.">
+
+  <!-- ✏️ Aperçu quand quelqu'un partage le lien (WhatsApp, Messenger…) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Evan, pianiste">
+  <meta property="og:description" content="Cours de piano à domicile autour de Coudun et Compiègne, par un pianiste de 14 ans.">
+  <meta property="og:url" content="https://evan-pianiste.github.io/">
+  <meta property="og:image" content="https://evan-pianiste.github.io/images/apercu-partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://evan-pianiste.github.io/">
+
+  <meta name="theme-color" content="#0c0c0d">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/bodoni-moda-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Active les animations seulement si l'appareil et le visiteur sont d'accord (ne pas modifier) -->
+  <script>
+    (function (d, w) {
+      var c = d.documentElement;
+      c.className += ' js';
+      var reduce = w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduce && 'IntersectionObserver' in w && 'requestAnimationFrame' in w) {
+        c.className += ' motion';
+        var n = w.navigator;
+        if ((n.hardwareConcurrency && n.hardwareConcurrency <= 2) || (n.deviceMemory && n.deviceMemory <= 1)) {
+          c.className += ' lite';
+        }
+        setTimeout(function () {
+          if (!w.__siteReady) { c.className = c.className.replace(' motion', ''); }
+        }, 4000);
+      }
+    })(document, window);
+  </script>
+  <script src="js/main.js" defer></script>
+  <script src="js/fond-video.js" defer></script>
+  <script src="js/avis.js" defer></script>
+</head>
+<body>
+
+<!--
+  ============================================================
+  COMMENT MODIFIER CE FICHIER
+  - Tout ce qui est entre [crochets] est à remplacer.
+  - Ton prénom « Evan » apparaît à plusieurs endroits.
+  - Le numéro 06 67 19 34 60 / +33667193460 aussi (voir README).
+  - Les repères ✏️ indiquent les zones à personnaliser.
+  - Ne touche pas aux balises <...> : modifie seulement le texte entre elles.
+  ============================================================
+-->
+
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+
+<!-- ✏️ VIDÉO EN FOND : « Carousel », mon mashup de quatre morceaux.
+     Elle joue derrière toute la page, sans le son au début ;
+     le premier clic (ou toucher) n'importe où allume le son en fondu.
+     Fichiers dans le dossier "videos" :
+       carousel-mashup.mp4            version ordinateur
+       carousel-mashup-portrait.mp4   version téléphone, cadrée sur moi
+       carousel-mashup.jpg            image affichée avant la lecture (et -portrait.jpg)
+       carousel-mashup.onde.json      forme du son (fait danser l'icône du son)
+       carousel-mashup.notes.json     notes qui résonnent (allument les touches du clavier) -->
+<div class="backdrop" aria-hidden="true" data-backdrop
+     data-portrait="videos/carousel-mashup-portrait.mp4"
+     data-portrait-poster="videos/carousel-mashup-portrait.jpg"
+     data-wave="videos/carousel-mashup.onde.json"
+     data-notes="videos/carousel-mashup.notes.json">
+  <video class="backdrop-video" src="videos/carousel-mashup.mp4" poster="videos/carousel-mashup.jpg"
+         width="1280" height="720" preload="none" muted loop playsinline title="Carousel mashup"></video>
+</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <!-- ✏️ Ton nom -->
+    <a class="logo" href="#top">Evan <em>pianiste</em></a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="menu-toggle-label">Menu</span>
+      <span class="menu-toggle-icon" aria-hidden="true"></span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+      <ul class="nav-list">
+        <li><a href="#apropos">À propos</a></li>
+        <li><a href="#cours">Cours</a></li>
+        <li><a class="nav-cta" href="#reserver">Réserver</a></li>
+      </ul>
+      <!-- ✏️ Ton numéro (affiché dans le menu sur téléphone) -->
+      <a class="nav-phone" href="tel:+33667193460">06 67 19 34 60</a>
+    </nav>
+  </div>
+  <span class="scroll-progress" aria-hidden="true"></span>
+</header>
+
+<main id="contenu">
+
+  <!-- ==================== ACCUEIL ==================== -->
+  <section class="hero" id="top">
+    <div class="hero-staff" aria-hidden="true">
+      <span class="staff-line"></span>
+      <span class="staff-line"></span>
+      <span class="staff-line"></span>
+      <span class="staff-line"></span>
+      <span class="staff-line"></span>
+      <div class="staff-notes">
+        <img src="images/partition.svg" width="800" height="100" alt="">
+        <img src="images/partition.svg" width="800" height="100" alt="">
+      </div>
+    </div>
+
+    <div class="container hero-inner">
+      <!-- ✏️ Accroche, nom et phrase de présentation -->
+      <p class="hero-eyebrow"><span>14 ans</span><span>7 ans de piano</span></p>
+      <h1 class="hero-title">
+        <span class="line"><span class="line-inner">Evan</span></span>
+        <span class="line line--alt"><span class="line-inner">pianiste</span></span>
+      </h1>
+      <div class="hero-side">
+        <p class="hero-lead">Je joue du piano depuis l'âge de 7 ans. Aujourd'hui, je partage cette passion en donnant des cours aux enfants et aux débutants.</p>
+        <div class="hero-actions">
+          <a class="btn btn--solid" href="#reserver" data-magnetic>Réserver un cours</a>
+          <a class="btn" href="#top" data-magnetic data-listen>Écouter avec le son</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container hero-foot">
+      <span class="scroll-cue">Défiler</span>
+      <span class="piano-hint">Touchez le clavier ↓</span>
+    </div>
+
+    <!-- Clavier jouable : il est fabriqué automatiquement par js/main.js -->
+    <div class="piano" data-piano aria-hidden="true"></div>
+  </section>
+
+  <!-- ==================== À PROPOS ==================== -->
+  <section class="section section--light" id="apropos" aria-labelledby="apropos-titre">
+    <div class="container about">
+
+      <figure class="portrait">
+        <div class="portrait-media" data-reveal="clip">
+          <!-- ✏️ PHOTO : pour la changer, mets la nouvelle dans le dossier "images"
+               (800 px de large, moins de 200 Ko) puis remplace "portrait.jpg" par son nom. -->
+          <img src="images/portrait.jpg" width="960" height="1440" alt="Portrait d'Evan" data-parallax>
+        </div>
+      </figure>
+
+      <div class="about-text">
+        <p class="kicker" data-reveal><span class="kicker-num">I.</span>Prélude</p>
+        <h2 id="apropos-titre" data-split>À propos</h2>
+
+        <!-- ✏️ Ta présentation -->
+        <p class="about-lead" data-reveal>J'ai 14 ans et je joue du piano depuis 7 ans. Ce qui a commencé comme une simple activité est vite devenu une vraie passion.</p>
+        <div class="about-body" data-reveal>
+          <p>Le piano est un instrument puissant qui permet d'exprimer beaucoup d'émotions différentes.</p>
+          <p>J'ai voulu donner des cours de musique en comprenant qu'il n'est pas nécessaire d'être adulte pour partager une passion. Mon âge est un atout pour enseigner à de jeunes pianistes car j'ai été à leur place et je les comprends.</p>
+        </div>
+
+        <!-- ✏️ Chiffres clés : écris seulement des nombres, ils s'animent tout seuls -->
+        <ul class="stats" data-reveal-group>
+          <li>
+            <span class="stat-number">7</span>
+            <span class="stat-label">ans de piano</span>
+          </li>
+          <li>
+            <span class="stat-number">14</span>
+            <span class="stat-label">concours &amp; auditions</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== AVIS ==================== -->
+  <!-- AVIS CACHÉS : pour les réafficher, enlève le mot hidden ci-dessous,
+       et remets le lien Avis dans le menu -->
+  <section hidden class="section section--dark" id="avis" aria-labelledby="avis-titre">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="kicker" data-reveal><span class="kicker-num">II.</span>Interlude</p>
+          <h2 id="avis-titre" data-split>Ce qu'ils en disent</h2>
+        </div>
+        <p class="section-intro" data-reveal>Quelques mots de parents et d'élèves après leurs premiers cours.</p>
+      </div>
+    </div>
+
+    <!-- ✏️ AVIS : un avis = un bloc <figure class="review"> ... </figure>.
+         Remplace le texte entre [crochets] par de VRAIS avis, recopiés mot pour mot,
+         et demande la permission avant d'afficher un prénom.
+         Pour ajouter un avis, copie-colle un bloc <figure> entier.
+         Le bandeau défile tout seul et se met en pause quand on passe la souris dessus. -->
+    <div class="reviews" data-reviews data-reveal>
+      <div class="reviews-track">
+        <div class="reviews-group">
+          <figure class="review">
+            <blockquote><p>[Ce que la personne a pensé des cours, en une ou deux phrases.]</p></blockquote>
+            <figcaption><b>[Prénom]</b>[Maman de Léa, 8 ans]</figcaption>
+          </figure>
+          <figure class="review">
+            <blockquote><p>[Un deuxième avis : ce qui a plu, les progrès remarqués…]</p></blockquote>
+            <figcaption><b>[Prénom]</b>[Élève, 11 ans]</figcaption>
+          </figure>
+          <figure class="review">
+            <blockquote><p>[Un troisième avis, par exemple d'un parent de débutant.]</p></blockquote>
+            <figcaption><b>[Prénom]</b>[Papa de Tom, 7 ans]</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== COURS ==================== -->
+  <section class="section section--light" id="cours" aria-labelledby="cours-titre">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="kicker" data-reveal><span class="kicker-num">II.</span>Leçons</p>
+          <h2 id="cours-titre" data-split>Cours de piano</h2>
+        </div>
+        <p class="section-intro" data-reveal>Pour débuter ou reprendre le piano.</p>
+      </div>
+
+      <!-- ✏️ LE COURS : modifie la durée, le prix et le contenu. -->
+      <div class="offers offers--solo" data-reveal-group>
+        <article class="offer offer--featured offer--solo">
+          <div class="offer-head">
+            <h3>Cours hebdomadaire</h3>
+            <p class="offer-meta">45 minutes · chaque semaine · à domicile</p>
+            <p class="offer-price">15 € <small>/ 45 min</small></p>
+          </div>
+          <div class="offer-body">
+            <ul>
+              <li>Technique, lecture de notes et rythme</li>
+              <li>Morceaux choisis avec l'élève</li>
+              <li>Petits exercices à faire entre les cours</li>
+            </ul>
+            <a class="btn btn--solid btn--block" href="#reserver">Réserver ce cours</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- ✏️ Infos pratiques -->
+      <div class="infos" data-reveal-group>
+        <div class="info">
+          <h3>Où&nbsp;?</h3>
+          <p>À domicile autour de Coudun ou Compiègne.</p>
+        </div>
+        <div class="info">
+          <h3>Pour qui&nbsp;?</h3>
+          <p>Enfants à partir de 7 ans et débutants de tout âge.</p>
+        </div>
+        <div class="info">
+          <h3>Matériel</h3>
+          <p>Un piano ou un clavier à la maison pour s'entraîner entre les cours.</p>
+        </div>
+        <div class="info">
+          <h3>Annulation</h3>
+          <p>Gratuite jusqu'à 24 h avant, par un simple appel ou SMS.</p>
+        </div>
+      </div>
+
+      <!-- ✏️ FAQ : une question = un bloc <details> ... </details> -->
+      <div class="faq-wrap">
+        <h3 class="subhead" data-split>Questions fréquentes</h3>
+        <div class="faq" data-reveal>
+          <details>
+            <summary>Faut-il déjà savoir lire les notes&nbsp;?</summary>
+            <p>Non. La lecture s'apprend petit à petit, en même temps que les premiers morceaux.</p>
+          </details>
+          <details>
+            <summary>Comment se passe le paiement&nbsp;?</summary>
+            <p>On en parle ensemble par téléphone ou SMS, au 06&nbsp;67&nbsp;19&nbsp;34&nbsp;60.</p>
+          </details>
+          <details>
+            <summary>Comment annuler ou déplacer un cours&nbsp;?</summary>
+            <p>Par appel ou SMS. Merci de prévenir au moins 24 h à l'avance.</p>
+          </details>
+          <details>
+            <summary>Un parent peut-il assister au cours&nbsp;?</summary>
+            <p>Bien sûr, c'est même conseillé pour les plus jeunes élèves.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== RÉSERVER ==================== -->
+  <section class="section section--dark" id="reserver" aria-labelledby="reserver-titre">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="kicker" data-reveal><span class="kicker-num">III.</span>Coda</p>
+          <h2 id="reserver-titre" data-split>Réserver un cours</h2>
+        </div>
+        <p class="section-intro" data-reveal>Appelez-moi ou envoyez-moi un SMS pour fixer le premier cours.</p>
+      </div>
+
+      <!-- ✏️ TON NUMÉRO : à changer à 3 endroits ci-dessous
+           (le texte affiché, le lien tel: et le lien sms:).
+           Dans les liens, écris-le au format international : +33 puis le numéro sans le 0. -->
+      <div class="phone-block" data-reveal>
+        <p class="phone-label">Par téléphone ou SMS</p>
+        <a class="phone-number" id="numero" href="tel:+33667193460">06 67 19 34 60</a>
+        <div class="phone-actions">
+          <a class="btn btn--solid" href="tel:+33667193460" data-magnetic>Appeler</a>
+          <a class="btn" href="sms:+33667193460" data-magnetic>Envoyer un SMS</a>
+          <button class="btn btn--link" type="button" data-copy="#numero" hidden>Copier le numéro</button>
+        </div>
+        <p class="phone-status" role="status" aria-live="polite"></p>
+        <p class="phone-note">Si je ne réponds pas, laissez un message et je vous rappelle.</p>
+      </div>
+
+      <ol class="steps" data-reveal-group>
+        <li class="step">
+          <h3>Appelez ou écrivez-moi</h3>
+          <p>Dites-moi l'âge de l'élève, son niveau et ses envies.</p>
+        </li>
+        <li class="step">
+          <h3>On choisit un créneau</h3>
+          <p>On fixe un jour et une heure.</p>
+        </li>
+        <li class="step">
+          <h3>Premier cours</h3>
+          <p>On fait connaissance et on commence à jouer.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="piano" data-piano aria-hidden="true"></div>
+
+  <div class="container footer-inner">
+    <!-- ✏️ Ton nom -->
+    <p class="footer-sign">Evan <em>pianiste</em></p>
+
+    <div class="footer-cols">
+      <div>
+        <p class="footer-label">Contact</p>
+        <ul>
+          <li><a href="tel:+33667193460">06 67 19 34 60</a></li>
+          <li><a href="#reserver">Réserver un cours</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-label">Réseaux</p>
+        <!-- ✏️ Tes réseaux : remplace les pseudos, ou supprime la ligne entière -->
+        <ul>
+          <li><a href="https://www.youtube.com/@evanfafa" target="_blank" rel="noopener">YouTube</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-label">Le site</p>
+        <ul>
+          <li>Sans cookies ni traceurs</li>
+          <!-- ✏️ Les morceaux de la vidéo en fond -->
+          <li>En fond&nbsp;: <em>Carousel</em>, mashup Schubert, Tiersen, Keane, Satie</li>
+          <li><a href="#top">Revenir en haut ↑</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© <span id="annee">2026</span> Evan</p>
+      <p>Pianiste · cours de piano</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
