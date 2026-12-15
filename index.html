@@ -94,6 +94,7 @@
     <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
       <ul class="nav-list">
         <li><a href="#apropos">À propos</a></li>
+        <li><a href="#apprendre">Apprendre</a></li>
         <li><a href="#cours">Cours</a></li>
         <li><a class="nav-cta" href="#reserver">Réserver</a></li>
       </ul>
@@ -184,9 +185,92 @@
     </div>
   </section>
 
+  <!-- ==================== CE QU'ON APPREND ==================== -->
+  <section class="section section--dark" id="apprendre" aria-labelledby="apprendre-titre">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="kicker" data-reveal><span class="kicker-num">II.</span>Études</p>
+          <!-- Le <span> garde « ensemble ? » sur la même ligne -->
+          <h2 id="apprendre-titre" data-split>Qu'allons-nous apprendre <span>ensemble&nbsp;?</span></h2>
+        </div>
+        <p class="section-intro" data-reveal>Les bases du piano, pas à pas, au rythme de chaque élève.</p>
+      </div>
+
+      <!-- ✏️ LES COLONNES : une colonne = un bloc <li class="skill"> ... </li>
+           (un dessin, un titre, une phrase). Change seulement le titre <h3> et le texte <p>.
+           Pour enlever une colonne, supprime tout son bloc <li> ... </li>.
+           Le dessin (<svg> ... </svg>) bouge un peu à l'arrivée et au passage de la souris. -->
+      <ul class="skills" data-reveal-group>
+        <li class="skill">
+          <!-- Dessin : une portée avec deux notes -->
+          <svg class="skill-icon" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false">
+            <path class="skill-soft" d="M4 14h40M4 20h40M4 26h40M4 32h40M4 38h40"/>
+            <g class="skill-anim skill-anim--notes">
+              <ellipse class="skill-fill" cx="16" cy="35" rx="4" ry="3" transform="rotate(-20 16 35)"/>
+              <ellipse class="skill-fill" cx="31" cy="29" rx="4" ry="3" transform="rotate(-20 31 29)"/>
+              <path d="M19.5 34V12.6M34.5 28V6.6"/>
+              <path class="skill-fill" d="M18.75 10.9 35.25 4.3v3.4l-16.5 6.6z"/>
+            </g>
+          </svg>
+          <h3>Lire les notes</h3>
+          <p>Reconnaître les notes sur la partition, petit à petit, en même temps que les premiers morceaux.</p>
+        </li>
+        <li class="skill">
+          <!-- Dessin : un métronome -->
+          <svg class="skill-icon" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false">
+            <path d="M18.5 7h11l6 34h-23z"/>
+            <path d="M14 34h20"/>
+            <g class="skill-anim skill-anim--swing">
+              <path d="M24 34 29.5 9"/>
+              <path class="skill-fill" d="M30.2 18 25.1 16.8 24.3 20.7 29.3 21.9z"/>
+            </g>
+            <circle class="skill-fill" cx="24" cy="34" r="1.6"/>
+          </svg>
+          <h3>Jouer en rythme</h3>
+          <p>Sentir la pulsation, compter les temps et garder un tempo régulier, avec l'aide du métronome.</p>
+        </li>
+        <li class="skill">
+          <!-- Dessin : un cœur -->
+          <svg class="skill-icon" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false">
+            <path class="skill-anim skill-anim--beat" d="M24 39s-14-8.4-14-18.6C10 15.1 13.8 11 18.6 11c2.6 0 4.4 1.3 5.4 3.2 1-1.9 2.8-3.2 5.4-3.2 4.8 0 8.6 4.1 8.6 9.4C38 30.6 24 39 24 39z"/>
+          </svg>
+          <h3>Jouer avec émotion</h3>
+          <p>Jouer doucement ou plus fort, lié ou détaché, pour faire passer ce que l'on ressent.</p>
+        </li>
+        <li class="skill">
+          <!-- Dessin : un casque audio -->
+          <svg class="skill-icon" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false">
+            <g class="skill-anim skill-anim--nod">
+              <path d="M11 30v-5a13 13 0 0 1 26 0v5"/>
+              <rect x="8" y="28" width="7" height="12" rx="2.5"/>
+              <rect x="33" y="28" width="7" height="12" rx="2.5"/>
+            </g>
+          </svg>
+          <h3>Ses morceaux préférés</h3>
+          <p>Des musiques choisies avec l'élève, pour garder l'envie de jouer d'une semaine à l'autre.</p>
+        </li>
+      </ul>
+
+      <!-- ✏️ AU BOUT D'UN AN : des objectifs, pas des promesses -->
+      <div class="horizon">
+        <h3 class="subhead" data-split>Et au bout d'un <span>an&nbsp;?</span></h3>
+        <div class="horizon-body" data-reveal>
+          <p class="horizon-lead">Avec un cours chaque semaine et un peu d'entraînement à la maison, voici ce que l'on peut viser ensemble&nbsp;:</p>
+          <ul class="horizon-list">
+            <li>Apprendre seul, à son rythme, de plus en plus de morceaux.</li>
+            <li>Jouer librement pour exprimer ses émotions, et pourquoi pas, plus tard, découvrir l'improvisation.</li>
+            <li>Rester bien calé sur le tempo en jouant avec d'autres musiciens.</li>
+          </ul>
+          <p class="horizon-note">Chaque élève progresse à sa façon&nbsp;: ce sont des objectifs, que l'on adapte ensemble au fil des cours.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ==================== AVIS ==================== -->
   <!-- AVIS CACHÉS : pour les réafficher, enlève le mot hidden ci-dessous,
-       et remets le lien Avis dans le menu -->
+       remets le lien Avis dans le menu, et renumérote les petits titres (II., III.…) -->
   <section hidden class="section section--dark" id="avis" aria-labelledby="avis-titre">
     <div class="container">
       <div class="section-head">
@@ -228,19 +312,18 @@
     <div class="container">
       <div class="section-head">
         <div>
-          <p class="kicker" data-reveal><span class="kicker-num">II.</span>Leçons</p>
+          <p class="kicker" data-reveal><span class="kicker-num">III.</span>Leçons</p>
           <h2 id="cours-titre" data-split>Cours de piano</h2>
         </div>
         <p class="section-intro" data-reveal>Pour débuter ou reprendre le piano.</p>
       </div>
 
-      <!-- ✏️ LE COURS : modifie la durée, le prix et le contenu. -->
+      <!-- ✏️ LE COURS : modifie la durée et le contenu. -->
       <div class="offers offers--solo" data-reveal-group>
         <article class="offer offer--featured offer--solo">
           <div class="offer-head">
             <h3>Cours hebdomadaire</h3>
             <p class="offer-meta">45 minutes · chaque semaine · à mon domicile</p>
-            <p class="offer-price">15 € <small>/ 45 min</small></p>
           </div>
           <div class="offer-body">
             <ul>
@@ -303,7 +386,7 @@
     <div class="container">
       <div class="section-head">
         <div>
-          <p class="kicker" data-reveal><span class="kicker-num">III.</span>Coda</p>
+          <p class="kicker" data-reveal><span class="kicker-num">IV.</span>Coda</p>
           <h2 id="reserver-titre" data-split>Réserver un cours</h2>
         </div>
         <p class="section-intro" data-reveal>Appelez-moi ou envoyez-moi un SMS pour fixer le premier cours.</p>
