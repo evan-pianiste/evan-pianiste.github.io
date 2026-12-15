@@ -5,11 +5,10 @@
    interdisent le son tant que le visiteur n'a rien touché, alors :
      - à l'arrivée, on essaie de la lancer avec le son ;
      - si le navigateur refuse, elle joue sans le son ;
-     - dans ce cas, au premier clic, toucher ou touche du clavier, n'importe où sur la
-       page, le son monte en fondu ;
+     - dans ce cas, le son s'allume dès le premier appui, n'importe où sur la page
+       (bouton de la souris enfoncé, toucher, touche du clavier) ;
      - « Écouter avec le son » (en haut) relance la musique depuis le début ;
-     - quand on joue sur le petit clavier du site, la musique se fait
-       discrète, puis revient ;
+     - jouer sur le petit clavier du site ne coupe pas la musique : les deux se mélangent ;
      - une pastille en bas à droite permet de couper ou remettre le son.
    Petits plus, calés sur la musique :
      - les touches des claviers s'allument sur les notes qu'on entend
@@ -132,12 +131,10 @@
   var state = {
     sound: false,      // le son est allumé
     userMuted: false,  // le visiteur l'a coupé lui-même
-    ducked: false,     // on joue sur le petit clavier
     hiddenPaused: false,
     booking: 0         // 0 = loin de « Réserver », 1 = dessus
   };
   var fadeTimer = null;
-  var duckTimer = null;
   var guardUntil = 0;
   var expectPauseUntil = 0;
 
@@ -167,7 +164,7 @@
     if (!state.sound) {
       return 0;
     }
-    return VOLUME * (state.ducked ? 0.15 : 1) * (1 - state.booking * 0.5);
+    return VOLUME * (1 - state.booking * 0.5);
   }
 
   function applyVolume(ms) {
@@ -286,19 +283,34 @@
     })['catch'](function () { /* l'image fixe reste en fond */ });
   });
 
-  /* ---------- 4. Le premier geste allume le son ---------- */
+  /* ---------- 4. Le moindre appui allume le son ---------- */
+
+  // Les navigateurs n'acceptent le son qu'après un vrai geste du visiteur : clic,
+  // toucher ou touche du clavier. Faire défiler la page ou bouger la souris ne compte
+  // pas, et aucun site ne peut passer outre. On tente donc le son sur chacun de ces
+  // gestes, au plus tôt : dès que le bouton de la souris s'enfonce, sans attendre le clic.
+  var activation = navigator.userActivation;   // dit si le navigateur accepte le son à cet instant
 
   function onGesture(event) {
     if (closest(event.target, '.sound-toggle')) {
       return;   // la pastille gère elle-même
     }
     if (!state.sound && !state.userMuted && autoMotion) {
-      enableSound();
+      enableSound({ fast: true });
     } else if (video.paused && autoMotion && !doc.hidden) {
       playVideo(null, blocked);
     }
   }
 
+  if (win.PointerEvent) {
+    doc.addEventListener('pointerdown', function (event) {
+      if (event.pointerType === 'mouse') {
+        onGesture(event);   // souris : dès l'appui
+      }
+    }, true);
+  } else {
+    doc.addEventListener('mousedown', onGesture, true);
+  }
   doc.addEventListener('click', onGesture, true);
   doc.addEventListener('keydown', function (event) {
     var key = event.key || '';
@@ -308,8 +320,10 @@
     onGesture(event);
   }, true);
 
-  // Sur iPhone, un simple toucher sur du texte n'envoie pas toujours de « click » :
-  // on écoute aussi la fin d'un toucher qui n'a pas fait défiler la page.
+  // Au doigt : à la fin de chaque toucher (sur iPhone, toucher du texte n'envoie pas
+  // toujours de « click »). Si le navigateur sait dire qu'il accepte le son, on le
+  // croit ; sinon (vieux téléphones), on tente seulement après un toucher qui n'a pas
+  // fait défiler la page, pour ne pas faire hoqueter la vidéo à chaque défilement.
   var touchStart = null;
   doc.addEventListener('touchstart', function (event) {
     var t = event.touches && event.touches[0];
@@ -317,10 +331,11 @@
   }, { capture: true, passive: true });
   doc.addEventListener('touchend', function (event) {
     var t = event.changedTouches && event.changedTouches[0];
-    if (touchStart && t && Math.abs(t.clientX - touchStart.x) < 12 && Math.abs(t.clientY - touchStart.y) < 12) {
+    var tap = !!(touchStart && t && Math.abs(t.clientX - touchStart.x) < 12 && Math.abs(t.clientY - touchStart.y) < 12);
+    touchStart = null;
+    if (activation ? activation.isActive : tap) {
       onGesture(event);
     }
-    touchStart = null;
   }, true);
 
   toggle.addEventListener('click', function () {
@@ -339,26 +354,8 @@
     });
   });
 
-  // Quand on joue sur le petit clavier, la vidéo se fait discrète
-  function duck() {
-    state.ducked = true;
-    if (state.sound) {
-      applyVolume(150);
-    }
-    clearTimeout(duckTimer);
-    duckTimer = setTimeout(function () {
-      state.ducked = false;
-      if (state.sound) {
-        applyVolume(1500);
-      }
-    }, 2200);
-  }
-
+  // Les petits claviers du site (ils s'allument sur les notes de la musique)
   var pianos = doc.querySelectorAll('[data-piano]');
-  each(pianos, function (piano) {
-    piano.addEventListener(win.PointerEvent ? 'pointerdown' : 'mousedown', duck, true);
-    piano.addEventListener('touchstart', duck, { capture: true, passive: true });
-  });
 
   // Onglet caché : pause ; retour : reprise
   doc.addEventListener('visibilitychange', function () {
@@ -734,14 +731,14 @@
 
     // Les touches s'allument sur les notes de la vidéo (seulement avec le son)
     if (noteFrames) {
-      lightKeys(t, playing && state.sound && !state.ducked);
+      lightKeys(t, playing && state.sound);
     } else if (onsets.length && playing) {
       // Sans le fichier des notes : les claviers jouent en rythme
       if (t < lastTime - 0.5 || t > lastTime + 1.5) {
         onsetIndex = onsetAfter(t);   // la vidéo a bouclé ou sauté
       }
       while (onsetIndex < onsets.length && onsets[onsetIndex].t <= t) {
-        if (state.sound && !state.ducked && motion) {
+        if (state.sound && motion) {
           strike(onsets[onsetIndex].s);
         }
         onsetIndex++;
